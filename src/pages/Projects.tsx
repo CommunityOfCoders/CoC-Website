@@ -179,6 +179,31 @@ function YearMark({ year }: { year: string | number }) {
   );
 }
 
+/* title: every letter is a tiny split-flap. On hover they flip one after
+   another, left to right, from heavy white Cabinet to green Instrument
+   Serif italic, and flip back the same way. */
+function RollTitle({ text }: { text: string }) {
+  let k = 0;
+  const words = text.split(" ");
+  return (
+    <h3 className="project-card__title" aria-label={text}>
+      {words.map((w, wi) => (
+        <React.Fragment key={wi}>
+          <span className="ptitle__w" aria-hidden="true">
+            {Array.from(w).map((ch, ci) => (
+              <span key={ci} className="ptitle__c" style={{ "--i": k++ } as React.CSSProperties}>
+                <span>{ch}</span>
+                <span>{ch}</span>
+              </span>
+            ))}
+          </span>
+          {wi < words.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
+    </h3>
+  );
+}
+
 function CategoryBadge({ category }: { category: string }) {
   const s = CATEGORY_STYLE[category] || { bg: "rgba(255,255,255,0.1)", text: "#fff" };
   return (
@@ -258,7 +283,7 @@ function ProjectCard({ project, onSelect, showViewDetails = true, index = 0 }: P
         >
           <div className="project-card__body">
             <div className="project-card__header">
-              <h3 className="project-card__title">{project.name}</h3>
+              <RollTitle text={project.name} />
               {project.year ? (
                 <YearMark year={project.year} />
               ) : (

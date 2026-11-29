@@ -303,20 +303,49 @@
   flex-shrink: 0;
 }
 
+/* title: heavy Cabinet, every letter a tiny split-flap (see RollTitle).
+   Hover flips them one after another into green Instrument Serif italic. */
 .project-card__title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--fg);
-  line-height: 1.25;
-  min-height: 3.125rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  position: relative;
   flex: 1;
+  height: 2.4em; /* two lines; longer names are clipped */
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.36rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+.ptitle__w { display: inline-block; white-space: nowrap; }
+.ptitle__c {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  /* clip top and bottom only, so tight letters keep their sides */
+  clip-path: inset(0 -0.3em);
+}
+.ptitle__c > span {
+  display: block;
+  transition: translate 0.55s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i) * 16ms);
+}
+.ptitle__c > span + span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  line-height: calc(1.2 / 1.14);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.project-card:hover .ptitle__c > span,
+.project-card.is-active .ptitle__c > span { translate: 0 -100%; }
+@media (prefers-reduced-motion: reduce) {
+  .ptitle__c > span { transition: none; }
 }
 
 /* ---- year mark: outlined numerals over a solid green copy ---- */
