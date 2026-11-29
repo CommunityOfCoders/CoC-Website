@@ -169,17 +169,12 @@ const FILTERS = [
 
 // ─── REUSABLE SUB-COMPONENTS ─────────────────────────────────────────────────
 
-/* year: a small green square, then the century dimmed and the year itself
-   in green - "20" steps back so "26" is what you read */
+/* year: outlined numerals with a solid green copy knocked out behind,
+   the same mark as the dates on the Events cards */
 function YearMark({ year }: { year: string | number }) {
-  const y = String(year);
   return (
-    <span className="project-year" aria-label={`Year ${y}`}>
-      <i aria-hidden="true" />
-      <span aria-hidden="true">
-        <span className="project-year__c">{y.slice(0, 2)}</span>
-        {y.slice(2)}
-      </span>
+    <span className="project-year" data-y={year} aria-label={`Year ${year}`}>
+      <span aria-hidden="true">{year}</span>
     </span>
   );
 }
@@ -606,7 +601,9 @@ export default function Projects() {
                   <div className="floating-preview__info">
                     <div className="floating-preview__header">
                       <span className="floating-preview__title">{fp.name}</span>
-                      {fp.year ? <YearMark year={fp.year} /> : null}
+                      {fp.year && (
+                        <YearMark year={fp.year} />
+                      )}
                     </div>
                     {fp.tagline && (
                       <p className="floating-preview__tagline">{fp.tagline}</p>
