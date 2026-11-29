@@ -159,6 +159,7 @@
 
   /* ---- Projects + Open Source ---- */
   .fx-scroll .project-card.is-hot .project-card__link { opacity: 1; transform: translateX(0); }
+  .fx-scroll .project-card.is-hot .ptitle__c > span { translate: 0 -100%; }
   .fx-scroll .project-card.is-hot .project-year > span { color: var(--fg); }
   .fx-scroll .project-card.is-hot .project-year::before { translate: 5px 4px; }
   .fx-scroll .os-card.is-hot .os-card__head { background: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, var(--ink-3)); }
