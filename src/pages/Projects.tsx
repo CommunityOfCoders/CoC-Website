@@ -169,11 +169,11 @@ const FILTERS = [
 
 // ─── REUSABLE SUB-COMPONENTS ─────────────────────────────────────────────────
 
-/* year: outlined numerals with a solid green copy knocked out behind,
-   the same mark as the dates on the Events cards */
+/* year: a huge outlined numeral set into the card's bottom-right corner,
+   bleeding off the edges like the ghost numbers on the homepage cards */
 function YearMark({ year }: { year: string | number }) {
   return (
-    <span className="project-year" data-y={year} aria-label={`Year ${year}`}>
+    <span className="project-year" aria-label={`Year ${year}`}>
       <span aria-hidden="true">{year}</span>
     </span>
   );
@@ -256,14 +256,11 @@ function ProjectCard({ project, onSelect, showViewDetails = true, index = 0 }: P
             }
           }}
         >
+          {project.year ? <YearMark year={project.year} /> : null}
           <div className="project-card__body">
             <div className="project-card__header">
               <h3 className="project-card__title">{project.name}</h3>
-              {project.year ? (
-                <YearMark year={project.year} />
-              ) : (
-                project.category && <CategoryBadge category={project.category} />
-              )}
+              {!project.year && project.category && <CategoryBadge category={project.category} />}
             </div>
 
             {project.tagline && <p className="project-card__tagline">{project.tagline}</p>}
@@ -598,12 +595,10 @@ export default function Projects() {
             <div className="projects-hero__visual">
               {featuredProjects.slice(0, 3).map((fp, idx) => (
                 <div key={fp.id} className={`floating-preview floating-preview--${idx + 1}`} onClick={() => handleOpenProject(fp)}>
+                  {fp.year ? <YearMark year={fp.year} /> : null}
                   <div className="floating-preview__info">
                     <div className="floating-preview__header">
                       <span className="floating-preview__title">{fp.name}</span>
-                      {fp.year && (
-                        <YearMark year={fp.year} />
-                      )}
                     </div>
                     {fp.tagline && (
                       <p className="floating-preview__tagline">{fp.tagline}</p>
