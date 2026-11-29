@@ -555,7 +555,7 @@ const EventCard: React.FC<{
           <motion.div className="ev-card__depth" style={reduce ? undefined : { x: photoX, y: photoY }}>
             <motion.div className="ev-card__zoom" variants={cardPhoto} custom={d} style={reduce ? undefined : { y: scrollY }}>
               <PhotoSlider
-                photos={event.photos}
+                photos={event.cardPhoto ? [event.cardPhoto, ...event.photos.slice(1)] : event.photos}
                 alt={event.name}
                 mode="dwell"
                 hovered={hovered}
@@ -584,7 +584,7 @@ const EventCard: React.FC<{
                 Upcoming
               </span>
             )}
-            {event.prizePool !== "N/A" && (
+            {/\d/.test(event.prizePool) && (
               <span className="ev-stamp" aria-label={`Prize pool: ${event.prizePool}`}>
                 <span className="ev-stamp__k">Prize pool</span>
                 <span className="ev-stamp__v">{event.prizePool.replace(/^Rs\.?\s*/i, "₹")}</span>
