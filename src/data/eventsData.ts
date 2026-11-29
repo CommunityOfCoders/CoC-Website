@@ -17,6 +17,8 @@ export interface CoCEvent {
   /** "Rs.15,000" for competitive events, "N/A" otherwise */
   prizePool: string;
   photos: string[];
+  /** optional grid-card version of the first photo (the detail view keeps `photos`) */
+  cardPhoto?: string;
   /** if true, render the "Upcoming" badge on the card */
   upcoming?: boolean;
 }
@@ -32,8 +34,9 @@ export const EVENTS: CoCEvent[] = [
     summary: "Intercollege problem-solving contest by the Community of Coders and IEEE VJTI, with a prize pool.",
     description:
       "The CP Club Intercollege Contest is a competitive programming contest jointly organized by the Community of Coders (CoC), VJTI and IEEE VJTI, on 10th January 2027.\n\nStudents from different colleges will take on algorithmic problems under timed contest conditions, testing problem solving, data structures and efficient implementation.\n\nThe contest comes with a prize pool for the top performers. More details will be shared soon.",
-    prizePool: "N/A",
+    prizePool: "To be announced",
     photos: ["/photos/2027/CP Club Intercollege/cover.png"],
+    cardPhoto: "/photos/2027/CP Club Intercollege/card.png",
     upcoming: true,
   },
   /* ──────────────── 2026–2027 Academic Year Events ──────────────── */
