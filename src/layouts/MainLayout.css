@@ -177,7 +177,7 @@ body.modal-open .nav {
   max-height: 0;
   transition: max-height 0.4s var(--ease);
 }
-.nav__drawer.is-open { max-height: 620px; }
+.nav__drawer.is-open { max-height: 760px; }
 .nav__drawer-link {
   display: flex;
   align-items: center;
@@ -193,7 +193,15 @@ body.modal-open .nav {
 .nav__drawer-link.is-active { color: var(--accent); }
 .nav__drawer-link.is-active svg { color: var(--accent); }
 
-@media (max-width: 980px) {
+/* ten tabs need real width: below 1240px they move into the menu,
+   and up to 1440px the links sit a little tighter */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .nav__inner { gap: 18px; }
+  .nav__link { padding: 8px 6px; }
+  .nav__link.is-active::after { left: 6px; right: 6px; }
+  .nav__link--stack { width: 84px; padding: 6px; }
+}
+@media (max-width: 1240px) {
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: grid; }
   .nav__drawer { display: flex; }
