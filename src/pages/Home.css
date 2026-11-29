@@ -1024,6 +1024,58 @@
   padding-top: 5px;
 }
 .act__title { font-size: 1.3rem; transition: color 0.2s var(--ease); }
+/* upcoming row: the same bone luggage tag as the Events cards */
+.act__tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 10px 5px 19px;
+  background: var(--bone);
+  color: var(--bone-ink);
+  font-family: var(--font-sticker);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+  border-radius: 0 5px 5px 0;
+  rotate: -5deg;
+  transform-origin: 7px 50%;
+  transition: rotate 0.9s cubic-bezier(0.25, 2.2, 0.45, 0.8);
+}
+.act__tag::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.act__tag::after {
+  content: '';
+  order: -1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF5A36;
+  animation: badge-pulse-act 1.6s ease infinite;
+}
+@keyframes badge-pulse-act {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.6); }
+  60%  { box-shadow: 0 0 0 6px rgba(255, 90, 54, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0); }
+}
+.act__link:hover .act__tag { rotate: 4deg; }
+.act__date { display: flex; flex-direction: column; align-items: flex-start; }
+@media (prefers-reduced-motion: reduce) {
+  .act__tag { transition: none; }
+  .act__tag::after { animation: none; }
+}
 .act__note { color: var(--fg-dim); font-size: 0.95rem; margin-top: 6px; }
 
 /* ---------- Ethos ("what we're about") ---------- */

@@ -1,7 +1,14 @@
 import React from 'react';
 import Reveal from '../ui/Reveal';
 
-const ACTIVITY = [
+const ACTIVITY: { id: string; date: string; title: string; note: string; upcoming?: boolean }[] = [
+  {
+    id: 'cp-club-intercollege-2027',
+    date: 'Jan 2027',
+    title: 'CP Club Intercollege Contest',
+    note: 'Problem-solving contest jointly organized with IEEE VJTI, with a prize pool.',
+    upcoming: true,
+  },
   {
     id: 'cp-club-selections-2026',
     date: 'Nov 2026',
@@ -58,7 +65,10 @@ const CommunityActivity: React.FC = () => (
         {ACTIVITY.map((a, i) => (
           <Reveal as="li" key={a.id} delay={i * 0.06} className="act__item">
             <a href={`#events?id=${a.id}`} className="act__link" aria-label={`View ${a.title} details`}>
-              <span className="act__date">{a.date}</span>
+              <span className="act__date">
+                {a.date}
+                {a.upcoming && <span className="act__tag">Upcoming</span>}
+              </span>
               <div className="act__body">
                 <h3 className="act__title">{a.title}</h3>
                 <p className="act__note">{a.note}</p>
