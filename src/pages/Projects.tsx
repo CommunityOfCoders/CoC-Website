@@ -169,6 +169,16 @@ const FILTERS = [
 
 // ─── REUSABLE SUB-COMPONENTS ─────────────────────────────────────────────────
 
+/* year: outlined numerals with a solid green copy knocked out behind,
+   the same mark as the dates on the Events cards */
+function YearMark({ year }: { year: string | number }) {
+  return (
+    <span className="project-year" data-y={year} aria-label={`Year ${year}`}>
+      <span aria-hidden="true">{year}</span>
+    </span>
+  );
+}
+
 function CategoryBadge({ category }: { category: string }) {
   const s = CATEGORY_STYLE[category] || { bg: "rgba(255,255,255,0.1)", text: "#fff" };
   return (
@@ -250,9 +260,7 @@ function ProjectCard({ project, onSelect, showViewDetails = true, index = 0 }: P
             <div className="project-card__header">
               <h3 className="project-card__title">{project.name}</h3>
               {project.year ? (
-                <span className="project-card__badge" style={{ background: "rgba(126, 217, 87, 0.15)", color: "#7ED957" }}>
-                  {project.year}
-                </span>
+                <YearMark year={project.year} />
               ) : (
                 project.category && <CategoryBadge category={project.category} />
               )}
@@ -594,9 +602,7 @@ export default function Projects() {
                     <div className="floating-preview__header">
                       <span className="floating-preview__title">{fp.name}</span>
                       {fp.year && (
-                        <span className="project-card__badge" style={{ background: "rgba(126, 217, 87, 0.15)", color: "#7ED957" }}>
-                          {fp.year}
-                        </span>
+                        <YearMark year={fp.year} />
                       )}
                     </div>
                     {fp.tagline && (
