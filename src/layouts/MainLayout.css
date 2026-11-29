@@ -39,7 +39,7 @@ body.modal-open .nav {
 }
 
 /* brand */
-.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; flex-shrink: 0; }
 .brand__mark {
   font-family: var(--font-display);
   font-weight: 700;
@@ -54,6 +54,7 @@ body.modal-open .nav {
 .brand__meta {
   display: flex;
   flex-direction: column;
+  white-space: nowrap;
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.15;
@@ -194,8 +195,8 @@ body.modal-open .nav {
 .nav__drawer-link.is-active svg { color: var(--accent); }
 
 /* ten tabs need real width: below 1240px they move into the menu,
-   and up to 1440px the links sit a little tighter */
-@media (min-width: 1241px) and (max-width: 1440px) {
+   and above that the links sit a little tighter */
+@media (min-width: 1241px) {
   .nav__inner { gap: 18px; }
   .nav__link { padding: 8px 6px; }
   .nav__link.is-active::after { left: 6px; right: 6px; }
