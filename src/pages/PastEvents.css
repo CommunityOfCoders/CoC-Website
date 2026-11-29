@@ -537,43 +537,68 @@
 }
 .ev-card:hover .ev-card__go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); rotate: 45deg; }
 
-/* ── Upcoming badge ──────────────────────────────────────────── */
-/* Pinned top-left inside the media div so it sits directly on
-   the photo in the z-order, never in the text area below.       */
+/* ── Upcoming tag ─────────────────────────────────────────────
+   A bone luggage tag hung from a punched hole. On hover it drops
+   in and swings on its hole before settling; a hot dot keeps
+   pulsing like a live signal. Not green, so it never reads as the
+   prize stamp. */
 .ev-card__badge {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 8px;
-  border-radius: var(--r-pill);
-  background: #0E100F;
-  border: 1px solid #D97706;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  gap: 7px;
+  padding: 7px 12px 7px 24px;
+  background: var(--bone);
+  color: var(--bone-ink);
+  font-family: var(--font-sticker);
+  font-size: 0.86rem;
   text-transform: uppercase;
-  color: #FBBF24;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(0, 0, 0, 0.2);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  /* luggage-tag outline: pointed left end */
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
+  border-radius: 0 6px 6px 0;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  rotate: -6deg;
+  transform-origin: 9px 50%;
   pointer-events: none;
   user-select: none;
+  transition:
+    opacity 0.2s ease 0.1s,
+    translate 0.5s cubic-bezier(0.34, 1.5, 0.5, 1) 0.1s,
+    rotate 0.9s cubic-bezier(0.25, 2.2, 0.45, 0.8) 0.1s;
 }
-
-.ev-card__badge-dot {
+/* the punched hole + string */
+.ev-card__badge::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
   width: 6px;
   height: 6px;
+  margin-top: -3px;
   border-radius: 50%;
-  background: #fbbf24;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px rgba(11, 12, 11, 0.35);
+}
+.ev-card__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5A36;
   flex-shrink: 0;
-  animation: badge-pulse 1.8s ease infinite;
+  animation: badge-pulse 1.6s ease infinite;
 }
 @keyframes badge-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65); }
-  60%  { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.6); }
+  60%  { box-shadow: 0 0 0 6px rgba(255, 90, 54, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0); }
+}
+/* hidden until hover on devices that can hover: it swings in on its hole */
+@media (hover: hover) {
+  .ev-card__badge { opacity: 0; translate: 0 -14px; rotate: -78deg; }
+  .ev-card:hover .ev-card__badge,
+  .ev-card:focus-visible .ev-card__badge { opacity: 1; translate: 0 0; rotate: -6deg; }
 }
 
 /* ── Photo slider (shared: cards + modal hero) ───────────────── */
@@ -987,6 +1012,7 @@
   .ev-testimonials__track { animation: none; }
   .ev-gallery__dot,
   .ev-card__badge-dot { animation: none; }
+  .ev-card__badge { transition: none; }
 }
 
 /* ============================================================
@@ -1177,7 +1203,9 @@
   .ev-stamp { padding: 4px 6px 5px; border-radius: 5px; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--accent), 0 8px 18px rgba(0, 0, 0, 0.5); transform-origin: 80% 30%; }
   .ev-stamp__k { font-size: 0.42rem; letter-spacing: 0.08em; }
   .ev-stamp__v { font-size: 0.8rem; }
-  .ev-card__badge { font-size: 0.64rem; padding: 4px 8px 4px 7px; }
+  .ev-card__badge { font-size: 0.7rem; padding: 5px 9px 5px 19px; gap: 5px; clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); }
+  .ev-card__badge::before { left: 6px; width: 5px; height: 5px; margin-top: -2.5px; }
+  .ev-card__badge-dot { width: 6px; height: 6px; }
   .ev-card__overlay { left: 10px; right: 10px; bottom: 10px; gap: 4px; }
   .ev-card__name { font-size: 0.92rem; }
   .ev-card__sub { font-size: 0.66rem; letter-spacing: 0.06em; }

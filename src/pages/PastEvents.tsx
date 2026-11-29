@@ -430,6 +430,11 @@ function isUpcoming(isoDate: string, windowDays = 45): boolean {
   const eventMs = new Date(isoDate).getTime();
   return eventMs > now && eventMs <= now + windowDays * 86_400_000;
 }
+/** events marked `upcoming` keep their tag until the day itself is over */
+function showUpcoming(event: CoCEvent): boolean {
+  if (event.upcoming) return new Date(event.isoDate).getTime() + 86_400_000 > Date.now();
+  return isUpcoming(event.isoDate);
+}
 
 /* ---- grid entrance, same choreography as the Achievements wall:
    a green seam draws across, two ink blades split open like a camera
@@ -453,10 +458,6 @@ const cardPhoto: Variants = {
 const cardRise: Variants = {
   hidden: { y: 18, opacity: 0 },
   show: (d: number) => ({ y: 0, opacity: 1, transition: { duration: 0.7, ease: EASE, delay: d } }),
-};
-const cardPop: Variants = {
-  hidden: { scale: 0, rotate: -12 },
-  show: (d: number) => ({ scale: 1, rotate: 0, transition: { type: "spring", stiffness: 320, damping: 16, delay: d } }),
 };
 
 /* "1st February 2026" -> { big: "01", small: "FEB · 2026" };
@@ -577,11 +578,11 @@ const EventCard: React.FC<{
             )}
           </span>
           <span className="ev-card__top-end">
-            {isUpcoming(event.isoDate) && (
-              <motion.span className="ev-card__badge" aria-label="Upcoming event" variants={cardPop} custom={d + 0.95}>
+            {showUpcoming(event) && (
+              <span className="ev-card__badge" aria-label="Upcoming event">
                 <span className="ev-card__badge-dot" aria-hidden="true" />
                 Upcoming
-              </motion.span>
+              </span>
             )}
             {event.prizePool !== "N/A" && (
               <span className="ev-stamp" aria-label={`Prize pool: ${event.prizePool}`}>

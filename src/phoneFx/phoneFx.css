@@ -98,6 +98,8 @@
   .fx-scroll .ev-card.is-hot .ev-cal__big::before { translate: 3px 2px; }
   .fx-scroll .ev-card.is-hot .ev-cal__small { clip-path: inset(0 0 0 0); }
   .fx-scroll .ev-card.is-hot .ev-stamp { opacity: 1; scale: 1; rotate: -7deg; }
+  .fx-scroll .ev-card__badge { opacity: 0; translate: 0 -14px; rotate: -78deg; }
+  .fx-scroll .ev-card.is-hot .ev-card__badge { opacity: 1; translate: 0 0; rotate: -6deg; }
   .fx-scroll .ev-card.is-hot .ev-card__depth { scale: 1.05; }
   .fx-scroll .ev-card.is-hot::after { opacity: 1; }
   .fx-scroll .ev-card.is-hot .ev-card__name { color: var(--accent); }
