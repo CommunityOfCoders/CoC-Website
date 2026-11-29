@@ -22,6 +22,20 @@ export interface CoCEvent {
 }
 
 export const EVENTS: CoCEvent[] = [
+  /* ──────────────── Upcoming ──────────────── */
+  {
+    id: "cp-club-intercollege-2027",
+    name: "CP Club Intercollege Contest",
+    date: "10th January 2027",
+    isoDate: "2027-01-10",
+    location: "VJTI, Mumbai",
+    summary: "Intercollege problem-solving contest by the Community of Coders and IEEE VJTI, with a prize pool.",
+    description:
+      "The CP Club Intercollege Contest is a competitive programming contest jointly organized by the Community of Coders (CoC), VJTI and IEEE VJTI, on 10th January 2027.\n\nStudents from different colleges will take on algorithmic problems under timed contest conditions, testing problem solving, data structures and efficient implementation.\n\nThe contest comes with a prize pool for the top performers. More details will be shared soon.",
+    prizePool: "N/A",
+    photos: ["/photos/2027/CP Club Intercollege/cover.png"],
+    upcoming: true,
+  },
   /* ──────────────── 2026–2027 Academic Year Events ──────────────── */
   {
     id: "cp-club-selections-2026",
