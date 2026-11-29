@@ -16,6 +16,7 @@ const pageImports = {
   team: () => import('./pages/team'),
   placements: () => import('./pages/Placements'),
   contact: () => import('./pages/Contact'),
+  codeverse: () => import('./pages/CodeVerse'),
 };
 const PastEvents = lazy(pageImports.events);
 const Projects = lazy(pageImports.projects);
@@ -24,6 +25,7 @@ const Achievements = lazy(pageImports.achievements);
 const Team = lazy(pageImports.team);
 const Placements = lazy(pageImports.placements);
 const Contact = lazy(pageImports.contact);
+const CodeVerse = lazy(pageImports.codeverse);
 
 const normalize = (hash: string) => (hash === '#' ? '' : hash);
 const baseOf = (route: string) => route.split('?')[0].split('/')[0];
@@ -36,6 +38,7 @@ const TITLES: Record<string, string> = {
   '#team': 'Team',
   '#placements': 'Placements',
   '#contact': 'Contact',
+  '#codeverse': 'CodeVerse',
 };
 
 /* pages whose curtain carries a photo */
@@ -143,6 +146,7 @@ function App() {
       case '#team': return <Team />;
       case '#placements': return <Placements />;
       case '#contact': return <Contact />;
+      case '#codeverse': return <CodeVerse />;
       default: return <Home />;
     }
   };
