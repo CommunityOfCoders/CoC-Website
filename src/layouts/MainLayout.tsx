@@ -17,7 +17,6 @@ const NAV = [
   { label: "Projects", hash: "#projects" },
   { label: "Opensource", hash: "#opensource" },
   { label: "Competitive Programming", hash: "#cp", external: "https://cp-club.community-of-coders.in/" },
-  { label: "CodeVerse", hash: "#codeverse" },
   { label: "Achievements", hash: "#achievements" },
   { label: "Team", hash: "#team" },
   { label: "Placements", hash: "#placements" },
@@ -208,7 +207,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, route }) => {
             <div className="footer__cols">
               <div className="footer__col">
                 <span className="footer__col-title">Explore</span>
-                {NAV.slice(1, 7).map((i) => (
+                {NAV.slice(1, 6).map((i) => (
                   <a key={i.label} href={i.external ?? i.hash} {...(i.external ? { target: "_blank", rel: "noopener noreferrer", onClick: (e: React.MouseEvent<HTMLAnchorElement>) => openExternal(e, i.external!, i.label) } : {})} className="footer__link">
                     {i.label}
                   </a>
