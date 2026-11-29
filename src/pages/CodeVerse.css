@@ -1,0 +1,115 @@
+/* ============================================================
+   CodeVerse teaser: the name as big as the screen allows, with
+   outlined echoes stacked behind each word (the same language as
+   the "juniors by the seniors" tag), then when it lands.
+   Motion is transform/opacity only.
+   ============================================================ */
+.cv {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: 110px var(--gutter) 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cv__title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(15.5vw, 32vh);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  cursor: default;
+}
+
+.cv__word {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  padding: 0 0.02em 0.08em;
+}
+.cv__word--solid { color: var(--fg); }
+.cv__word--fill { color: var(--accent); font-style: italic; padding-right: 0.06em; }
+
+/* echoes: two outlined copies of the word stacked behind it */
+.cv__word::before,
+.cv__word::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: inherit;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-2);
+  pointer-events: none;
+  opacity: 0;
+  animation: cv-echo 0.9s var(--ease) 1.25s forwards;
+  transition: translate 0.6s var(--ease);
+}
+.cv__word--solid::before { --to: -0.05em -0.04em; }
+.cv__word--solid::after { --to: -0.1em -0.08em; opacity: 0; }
+.cv__word--fill::before { --to: 0.05em 0.04em; -webkit-text-stroke-color: rgba(29, 185, 84, 0.55); }
+.cv__word--fill::after { --to: 0.1em 0.08em; -webkit-text-stroke-color: rgba(29, 185, 84, 0.28); }
+.cv__word::after { animation-delay: 1.4s; }
+@keyframes cv-echo {
+  from { opacity: 0; translate: 0 0; }
+  to { opacity: 1; translate: var(--to); }
+}
+/* hover: the echoes spread a little further apart */
+@media (hover: hover) {
+  .cv__title:hover .cv__word--solid::before { translate: -0.08em -0.06em; }
+  .cv__title:hover .cv__word--solid::after { translate: -0.16em -0.12em; }
+  .cv__title:hover .cv__word--fill::before { translate: 0.08em 0.06em; }
+  .cv__title:hover .cv__word--fill::after { translate: 0.16em 0.12em; }
+}
+
+/* letters rise out of their own clip, one after another */
+.cv__ch { display: inline-block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.cv__ch > span {
+  display: inline-block;
+  translate: 0 110%;
+  animation: cv-rise 0.9s var(--ease) calc(0.35s + var(--i) * 70ms) forwards;
+  transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s var(--ease);
+}
+@keyframes cv-rise { to { translate: 0 0; } }
+/* point at a letter and it hops and flips colour */
+@media (hover: hover) {
+  .cv__ch:hover > span { animation: none; translate: 0 -10%; }
+  .cv__word--solid .cv__ch:hover > span { color: var(--accent); }
+  .cv__word--fill .cv__ch:hover > span { color: var(--fg); }
+}
+
+/* March 2027 */
+.cv__soon {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+  line-height: 1;
+  color: var(--fg-dim);
+  opacity: 0;
+  translate: 0 14px;
+  animation: cv-soon 0.8s var(--ease) 1.2s forwards;
+}
+@keyframes cv-soon { to { opacity: 1; translate: 0 0; } }
+.cv__year { color: var(--accent); }
+
+/* phones: one word per line, each as wide as the screen allows */
+@media (max-width: 640px) {
+  .cv__title { flex-direction: column; align-items: center; font-size: 24vw; }
+  .cv__word::before, .cv__word::after { -webkit-text-stroke-width: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv__ch > span, .cv__soon { animation: none; translate: none; opacity: 1; }
+  .cv__word::before, .cv__word::after { animation: none; opacity: 1; translate: var(--to); }
+}
