@@ -317,6 +317,8 @@
   font-weight: 800;
   font-size: clamp(2.2rem, calc(150cqw / var(--len)), 4.8rem);
   line-height: 0.86;
+  /* room for descenders (g, y, p) before the bio */
+  padding-bottom: 0.12em;
   letter-spacing: -0.045em;
 }
 .tp__line { display: block; white-space: nowrap; }
@@ -334,19 +336,19 @@
 }
 .tp__mark {
   position: absolute;
-  left: -0.08em;
-  top: -0.4em;
+  left: -0.6em;
+  top: -0.06em;
   font-family: var(--font-quote);
   font-style: italic;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
-  font-size: 4.4rem;
+  font-size: 3.4rem;
   line-height: 1;
   color: var(--accent);
   pointer-events: none;
 }
 .tp__bio p {
   position: relative;
-  padding-top: 0.75em;
+  padding-top: 0;
   font-family: var(--font-quote);
   font-style: italic;
   font-weight: 400;
@@ -460,8 +462,8 @@
   .tp__role { top: calc(min(52vh, 440px) / 2); left: 12px; max-height: calc(min(52vh, 440px) - 60px); font-size: 0.8rem; letter-spacing: 0.24em; }
   .tp__role::before, .tp__role::after { inline-size: 26px; }
   .tp__link { font-size: 1.4rem; }
-  .tp__mark { font-size: 4.4rem; }
-  .tp__bio p { font-size: 1.18rem; }
+  .tp__mark { left: -0.08em; top: -0.4em; font-size: 4.4rem; }
+  .tp__bio p { padding-top: 0.75em; font-size: 1.18rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
