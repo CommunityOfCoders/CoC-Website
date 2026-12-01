@@ -11,10 +11,10 @@ import './heroIntro.css';
    Any click, key, scroll or touch skips straight to the end.
    ============================================================ */
 
-const WORD_AT = [0.45, 1.15, 1.85]; // s: when each word starts to fade in
-const WORD_DUR = 1.1;               // s: matches the CSS transition
-const REST_AT = 2.6;                // s: the rest of the page starts arriving
-const SETTLE = 1.9;                 // s: until everything has arrived
+const WORD_AT = [0.35, 0.92, 1.49]; // s: when each word starts to fade in
+const WORD_DUR = 0.95;              // s: matches the CSS transition
+const REST_AT = 2.15;               // s: the rest of the page starts arriving
+const SETTLE = 1.65;                // s: until everything has arrived
 
 /** set before the first paint (main.tsx) when the homepage is the landing page */
 export const heroIntroActive = () => document.documentElement.classList.contains('intro');
