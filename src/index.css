@@ -39,6 +39,7 @@
   --font-mono: 'DM Mono', ui-monospace, monospace;
   --font-serif: 'Instrument Serif', Georgia, serif;   /* italic accent only */
   --font-sticker: 'Bagel Fat One', 'Cabinet Grotesk', sans-serif;   /* capitals only */
+  --font-quote: 'Fraunces', 'Instrument Serif', Georgia, serif;     /* team bios: soft, wonky italic */
 
   /* ---- radius ---- */
   --r-sm: 10px;
