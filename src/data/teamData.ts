@@ -10,7 +10,7 @@ import AndersenImg from "../assets/andersen.jpg";
 import AryanImg from "../assets/Aryan.jpg";
 import VaishnaviImg from "../assets/vaishnavi.jpeg";
 import AwwabImg from "../assets/Awwab.png";
-import PratyushImg from "../assets/Rao.jpg";
+import PratyushImg from "../assets/pratyush.jpg";
 import DhirajImg from "../assets/Dhiraj.jpg";
 import PratikImg from "../assets/pratik.jpg";
 import JinmayImg from "../assets/Jinmay.jpg";
