@@ -204,6 +204,8 @@ export const COUNCIL: TeamMember[] = [
     tagline: "Getting AIDSET's story out there.",
     bio: "Marketing Head at AIDSET, leading outreach, promotion, and storytelling for its initiatives and events.",
     photo: UtsavImg,
+    github: "https://github.com/ajatshatru01",
+    linkedin: "https://www.linkedin.com/in/utsav-ojha-456217358/",
   },
   {
     id: "dhiraj-shirse",
