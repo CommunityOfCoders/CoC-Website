@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
   useScroll,
@@ -10,6 +10,7 @@ import {
 import { ArrowDown } from "lucide-react";
 import Magnetic from "../ui/Magnetic";
 import CtaButton from "../ui/CtaButton";
+import { heroIntroActive, playHeroIntro } from "./heroIntro";
 import grppic2 from "../../assets/grppic2.jpg";
 import working3 from "../../assets/working3.jpeg";
 
@@ -18,6 +19,11 @@ const words = ["Code.", "Create.", "Connect."];
 const Hero: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  // first load of the homepage: the opening sequence builds the hero instead
+  const [intro] = useState(heroIntroActive);
+  useEffect(() => {
+    if (intro && ref.current) return playHeroIntro(ref.current);
+  }, [intro]);
 
   // scroll parallax on the collage
   const { scrollYProgress } = useScroll({
@@ -60,7 +66,7 @@ const Hero: React.FC = () => {
         <div className="hero__copy">
           <motion.span
             className="eyebrow"
-            initial={{ opacity: 0, y: 14 }}
+            initial={intro ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -72,7 +78,7 @@ const Hero: React.FC = () => {
               <span className="hero__line" key={w}>
                 <motion.span
                   className={`hero__word${i === 1 ? " hero__word--mark" : ""}`}
-                  initial={{ opacity: 0, y: "110%" }}
+                  initial={intro ? false : { opacity: 0, y: "110%" }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.9,
@@ -88,7 +94,7 @@ const Hero: React.FC = () => {
 
           <motion.p
             className="hero__sub"
-            initial={{ opacity: 0, y: 14 }}
+            initial={intro ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
           >
@@ -98,7 +104,7 @@ const Hero: React.FC = () => {
 
           <motion.div
             className="hero__cta"
-            initial={{ opacity: 0, y: 14 }}
+            initial={intro ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.75 }}
           >
@@ -116,7 +122,7 @@ const Hero: React.FC = () => {
           onPointerDown={(e) => (lastPointer.current = e.pointerType)}
           onClick={onTap}
           style={reduce ? undefined : { x: sx, y: sy }}
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={intro ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
         >
