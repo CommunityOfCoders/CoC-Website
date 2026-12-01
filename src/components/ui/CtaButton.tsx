@@ -20,15 +20,12 @@ type Props = {
   /** opens in a new tab */
   external?: boolean;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
-  /** optional icon before the label (e.g. a brand mark) */
-  icon?: React.ReactNode;
-  className?: string;
 };
 
-export const CtaButton: React.FC<Props> = ({ href, label, primary, external, onClick, icon, className }) => (
+export const CtaButton: React.FC<Props> = ({ href, label, primary, external, onClick }) => (
   <a
     href={href}
-    className={`cta${primary ? ' cta--primary' : ''}${className ? ` ${className}` : ''}`}
+    className={`cta${primary ? ' cta--primary' : ''}`}
     onClick={onClick}
     {...(external ? { target: '_blank', rel: 'noreferrer' } : null)}
   >
@@ -37,10 +34,7 @@ export const CtaButton: React.FC<Props> = ({ href, label, primary, external, onC
         <i key={k} style={{ '--d': d } as React.CSSProperties} />
       ))}
     </span>
-    <span className="cta__label">
-      {icon ? <span className="cta__icon" aria-hidden="true">{icon}</span> : null}
-      {label}
-    </span>
+    <span className="cta__label">{label}</span>
   </a>
 );
 
