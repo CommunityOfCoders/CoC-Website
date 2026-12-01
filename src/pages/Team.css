@@ -191,121 +191,224 @@
   background: rgba(7, 8, 8, 0.78);
 }
 
+/* ---- the profile: a poster. Photo edge to edge on the left, a huge
+   name (first name outlined, surname solid green) breaking over the
+   photo's edge, the role as a die-cut sticker slapped across the seam,
+   the bio as a big serif quote. ---- */
 .team-profile {
   position: relative;
   z-index: 1;
-  width: min(760px, 100%);
-  max-height: min(88dvh, 860px);
-  display: flex;
-  flex-direction: column;
+  width: min(1000px, 100%);
+  height: min(600px, 88dvh);
   overflow: hidden;
   border: 1px solid var(--line-2);
   border-radius: var(--r-xl);
-  background: linear-gradient(180deg, var(--ink-1), var(--ink-2));
+  background: var(--ink-1);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
 }
 
 .team-profile__close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-pill);
   border: 1px solid rgba(245, 247, 245, 0.25);
-  background: rgba(7, 8, 8, 0.55);
+  background: rgba(7, 8, 8, 0.6);
   color: var(--fg);
   transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
-    color 0.25s var(--ease);
+    color 0.25s var(--ease), rotate 0.4s var(--ease);
 }
 .team-profile__close svg { width: 19px; height: 19px; }
 .team-profile__close:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+  rotate: 90deg;
 }
 .team-profile__close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.team-profile__body {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  padding: clamp(24px, 4vw, 40px);
-  overflow-y: auto;
+.tp {
+  --pw: 41%;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--pw) 1fr;
+  height: 100%;
 }
 
-.team-profile__top {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(20px, 3.5vw, 34px);
-}
-.team-profile__photo {
-  flex: 0 0 clamp(140px, 26vw, 210px);
-  aspect-ratio: 4 / 5;
+/* photo: full height, no inner frame; its right edge melts into the ink
+   so the name can break over it */
+.tp__photo {
+  position: relative;
+  height: 100%;
   overflow: hidden;
-  border-radius: var(--r-md);
   background: var(--ink-2);
 }
-.team-profile__photo img {
+.tp__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(1.05) contrast(1.03);
+  object-position: 50% 30%;
+  transition: scale 1.2s var(--ease);
+}
+.tp__photo:hover img { scale: 1.04; }
+.tp__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(14, 16, 15, 0) 55%, rgba(14, 16, 15, 0.85) 92%, var(--ink-1) 100%);
 }
 
-.team-profile__id {
+.tp__content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: center;
+  gap: 26px;
+  padding: 64px clamp(28px, 5vw, 64px) 52px 0;
+  /* visible, so the name can break out over the photo */
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.tp__kicker {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  min-width: 0;
-  padding-bottom: 6px;
-}
-.team-profile__role {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent);
-}
-.team-profile__name {
-  font-size: clamp(1.8rem, 4.4vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1;
-}
-
-.team-profile__bio {
-  display: flex;
-  gap: 16px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-.team-profile__bio svg {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  color: var(--accent);
-  transform: translateY(2px);
-}
-.team-profile__bio p {
   color: var(--fg-dim);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  max-width: 56ch;
+}
+.tp__kicker::before { content: ''; width: 26px; height: 2px; background: var(--accent); }
+.tp__kicker i { font-style: normal; color: var(--accent); }
+
+/* the name breaks out over the photo by pulling left past the column edge */
+.tp__name {
+  margin-left: calc(-1 * clamp(36px, 6vw, 84px));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, calc(150cqw / var(--len)), 5.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+.tp__line { display: block; white-space: nowrap; }
+.tp__ch { display: inline-block; overflow: hidden; padding: 0.04em 0.02em 0.1em; margin: -0.04em -0.02em -0.1em; vertical-align: top; }
+.tp__ch > span { display: inline-block; }
+.tp__line--out { color: transparent; -webkit-text-stroke: 1.6px var(--fg); }
+.tp__line--fill { color: var(--accent); }
+
+/* bio: a big serif pull quote */
+.tp__bio {
+  position: relative;
+  margin: 0;
+  padding-left: 0.1em;
+  max-width: 40ch;
+}
+.tp__mark {
+  position: absolute;
+  left: -0.12em;
+  top: -0.42em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 5.4rem;
+  line-height: 1;
+  color: var(--accent);
+  pointer-events: none;
+}
+.tp__bio p {
+  position: relative;
+  padding-top: 0.7em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.32;
+  color: var(--fg);
 }
 
-@media (max-width: 560px) {
-  .team-profile__top {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .team-profile__photo { flex: none; width: 58%; }
-  .team-profile__bio p { font-size: 0.98rem; }
+/* links: mono labels with an underline that draws in */
+.tp__links { display: flex; flex-wrap: wrap; gap: 26px; }
+.tp__links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.tp__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  scale: 0.25 1;
+  transform-origin: left center;
+  transition: scale 0.45s var(--ease);
+}
+.tp__links a svg { width: 15px; height: 15px; color: var(--accent); transition: translate 0.35s var(--ease); }
+.tp__links a:hover::after { scale: 1 1; }
+.tp__links a:hover svg { translate: 3px -3px; }
+.tp__links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* the role sticker, straddling the photo's right edge near the bottom */
+.tp__sticker {
+  position: absolute;
+  z-index: 4;
+  right: calc(100% - var(--pw) + 22px);
+  bottom: 30px;
+  max-width: 13em;
+  padding: 9px 15px 8px;
+  border: 3px solid var(--fg);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sticker);
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.25), 0 18px 36px rgba(0, 0, 0, 0.55);
+  transform-origin: 30% 50%;
+}
+
+/* phones and narrow screens: photo on top, the name breaking up over
+   its bottom edge, sticker on the photo's corner */
+@media (max-width: 760px) {
+  .team-profile { height: auto; max-height: 92dvh; overflow-y: auto; border-radius: var(--r-lg); }
+  .tp { display: block; height: auto; }
+  .tp__photo { height: min(52vh, 440px); }
+  .tp__photo::after { background: linear-gradient(180deg, rgba(14, 16, 15, 0) 50%, rgba(14, 16, 15, 0.85) 88%, var(--ink-1) 100%); }
+  .tp__content { overflow: visible; gap: 20px; padding: 0 22px 30px; }
+  .tp__name { order: 1; margin-left: 0; margin-top: -0.9em; font-size: clamp(2rem, calc(150cqw / var(--len)), 4rem); }
+  .tp__kicker { order: 2; font-size: 0.66rem; letter-spacing: 0.16em; }
+  .tp__bio { order: 3; }
+  .tp__links { order: 4; }
+  .tp__sticker { right: auto; left: 16px; top: 18px; bottom: auto; max-width: calc(100% - 96px); font-size: 0.86rem; }
+  .tp__mark { font-size: 4.4rem; }
+  .tp__bio p { font-size: 1.18rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp__photo img, .tp__links a::after, .tp__links a svg { transition: none; }
 }
 
 /* ================================================================
