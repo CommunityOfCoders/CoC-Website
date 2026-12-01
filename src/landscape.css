@@ -128,7 +128,9 @@
   html .tp__name { font-size: clamp(1.8rem, calc(150cqw / var(--len)), 3.4rem); }
   html .tp__bio p { font-size: 1.05rem; }
   html .tp__mark { font-size: 3.8rem; }
-  html .tp__sticker { bottom: 18px; font-size: 0.86rem; }
+  html .tp__role { font-size: 0.78rem; letter-spacing: 0.22em; }
+  html .tp__link { font-size: 1.2rem; }
+  html .tp__elsewhere { padding-top: 10px; gap: 6px; }
 
   /* ---- Placements: the five figures in one row ---- */
   html .placement-hero-header { margin-bottom: 20px; }
