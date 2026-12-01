@@ -330,10 +330,11 @@
 }
 .tp__mark {
   position: absolute;
-  left: -0.12em;
-  top: -0.42em;
-  font-family: var(--font-serif);
+  left: -0.08em;
+  top: -0.4em;
+  font-family: var(--font-quote);
   font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
   font-size: 4.4rem;
   line-height: 1;
   color: var(--accent);
@@ -342,17 +343,23 @@
 .tp__bio p {
   position: relative;
   padding-top: 0.75em;
-  font-family: var(--font-serif);
+  font-family: var(--font-quote);
   font-style: italic;
-  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
-  line-height: 1.38;
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-optical-sizing: auto;
+  font-size: clamp(1.08rem, 1.4vw, 1.24rem);
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
   color: var(--fg);
 }
 
-/* "elsewhere": big display links. Hover rolls the word up into green
-   serif italic (the homepage card roll), the mark turns green and the
-   arrow kicks out. */
-.tp__elsewhere { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+/* "elsewhere": big display links. Hover sweeps a solid green block
+   across the link like a text selection, left to right (and away to the
+   right on leave); type, mark and arrow flip to ink, the arrow turns to
+   point straight out, the mark gives a small kick. */
+.tp__elsewhere { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
 .tp__elsewhere-k {
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -360,36 +367,52 @@
   text-transform: uppercase;
   color: var(--fg-faint);
 }
-.tp__links { display: flex; flex-wrap: wrap; gap: 6px 34px; }
+.tp__links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: -12px; }
 .tp__link {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  padding: 6px 14px 7px 12px;
+  border-radius: 8px;
   color: var(--fg);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
+  transition: color 0.3s var(--ease) 0.05s;
 }
-.tp__link-icon { display: inline-grid; place-items: center; color: var(--fg-dim); transition: color 0.3s var(--ease), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+/* the selection block */
+.tp__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent);
+  scale: 0 1;
+  transform-origin: right center;
+  transition: scale 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tp__link-icon { display: inline-grid; place-items: center; color: var(--fg-dim); transition: color 0.3s var(--ease) 0.05s, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .tp__link-icon svg { width: 0.82em; height: 0.82em; display: block; }
-.tp__link-roll { position: relative; display: inline-block; height: 1.1em; line-height: 1.1; overflow: hidden; }
-.tp__link-roll > span { display: block; transition: translate 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
-.tp__link-roll > span + span {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.14em;
-  line-height: calc(1.1 / 1.14);
-  letter-spacing: 0;
-  color: var(--accent);
+.tp__link-arrow { width: 0.75em; height: 0.75em; color: var(--accent); transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.45s var(--ease), color 0.3s var(--ease) 0.05s; }
+
+.tp__link:hover,
+.tp__link:focus-visible { color: var(--accent-ink); }
+.tp__link:hover::before,
+.tp__link:focus-visible::before { scale: 1 1; transform-origin: left center; }
+.tp__link:hover .tp__link-icon,
+.tp__link:focus-visible .tp__link-icon { color: var(--accent-ink); scale: 1.12; }
+.tp__link:hover .tp__link-arrow,
+.tp__link:focus-visible .tp__link-arrow { color: var(--accent-ink); rotate: 45deg; translate: 3px 0; }
+.tp__link:focus-visible { outline: none; }
+.tp__link:active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) {
+  .tp__link::before, .tp__link-icon, .tp__link-arrow { transition-duration: 0.01s; }
 }
-.tp__link-arrow { width: 0.75em; height: 0.75em; color: var(--accent); transition: translate 0.4s var(--ease); }
-.tp__link:hover .tp__link-roll > span,
-.tp__link:focus-visible .tp__link-roll > span { translate: 0 -100%; }
-.tp__link:hover .tp__link-icon { color: var(--accent); rotate: -10deg; }
-.tp__link:hover .tp__link-arrow { translate: 4px -4px; }
-.tp__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
 
 /* the role: a spine credit running up the photo's left edge */
 .tp__role {

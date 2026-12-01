@@ -149,15 +149,13 @@ const MemberCard: React.FC<{
   );
 };
 
-/* profile link: big display word that rolls up into green serif italic
-   on hover, brand mark before it, arrow kicking out after it */
+/* profile link: big display word. On hover a solid green block sweeps
+   across it like a text selection (the site's "Create." highlight), the
+   type flips to ink and the arrow turns to point straight out. */
 const ProfileLink: React.FC<{ href: string; label: string; icon: React.ReactNode }> = ({ href, label, icon }) => (
   <a className="tp__link" href={href} target="_blank" rel="noreferrer" aria-label={`${label} (opens in a new tab)`}>
     <span className="tp__link-icon" aria-hidden="true">{icon}</span>
-    <span className="tp__link-roll" aria-hidden="true">
-      <span>{label}</span>
-      <span>{label}</span>
-    </span>
+    <span className="tp__link-label" aria-hidden="true">{label}</span>
     <ArrowUpRight className="tp__link-arrow" aria-hidden="true" />
   </a>
 );
