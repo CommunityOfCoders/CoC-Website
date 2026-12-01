@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { Github, Linkedin } from '../components/ui/BrandIcons';
 import Reveal from '../components/ui/Reveal';
-import CtaButton from '../components/ui/CtaButton';
 import { TEAM, type TeamMember } from '../data/teamData';
 import './Team.css';
 
@@ -149,6 +148,19 @@ const MemberCard: React.FC<{
     </Reveal>
   );
 };
+
+/* profile link: big display word that rolls up into green serif italic
+   on hover, brand mark before it, arrow kicking out after it */
+const ProfileLink: React.FC<{ href: string; label: string; icon: React.ReactNode }> = ({ href, label, icon }) => (
+  <a className="tp__link" href={href} target="_blank" rel="noreferrer" aria-label={`${label} (opens in a new tab)`}>
+    <span className="tp__link-icon" aria-hidden="true">{icon}</span>
+    <span className="tp__link-roll" aria-hidden="true">
+      <span>{label}</span>
+      <span>{label}</span>
+    </span>
+    <ArrowUpRight className="tp__link-arrow" aria-hidden="true" />
+  </a>
+);
 
 /* ---------------------------------------------------------- */
 /* Expanded profile - the card grown into a detail view.
@@ -295,31 +307,22 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
             </motion.blockquote>
 
             {(member.github || member.linkedin) && (
-              <motion.div className="tp__links" {...enter(0.68)}>
-                {member.github && (
-                  <CtaButton href={member.github} label="GitHub" external primary icon={<Github />} className="cta--sm" />
-                )}
-                {member.linkedin && (
-                  <CtaButton
-                    href={member.linkedin}
-                    label="LinkedIn"
-                    external
-                    primary={!member.github}
-                    icon={<Linkedin />}
-                    className="cta--sm"
-                  />
-                )}
+              <motion.div className="tp__elsewhere" {...enter(0.68)}>
+                <span className="tp__elsewhere-k">Elsewhere</span>
+                <div className="tp__links">
+                  {member.github && <ProfileLink href={member.github} label="GitHub" icon={<Github />} />}
+                  {member.linkedin && <ProfileLink href={member.linkedin} label="LinkedIn" icon={<Linkedin />} />}
+                </div>
               </motion.div>
             )}
           </div>
 
-          {/* the role: a die-cut sticker slapped across the seam */}
+          {/* the role runs up the photo's edge like a poster spine credit */}
           <motion.span
-            className="tp__sticker"
-            initial={reduce ? false : { opacity: 0, scale: 2.4, rotate: -30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -5 }}
-            whileHover={reduce ? undefined : { rotate: 3, scale: 1.06 }}
-            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 15, delay: 0.42 }}
+            className="tp__role"
+            initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
+            animate={{ clipPath: 'inset(0% 0 0 0)' }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
           >
             {member.role}
           </motion.span>
