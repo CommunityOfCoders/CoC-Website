@@ -122,13 +122,13 @@
   html .team-card__name { font-size: 1.02rem; }
   html .team-card__role { font-size: 0.56rem; letter-spacing: 0.08em; }
   html .team-card__tagline { font-size: 0.74rem; }
-  html .team-profile { max-height: 92dvh; border-radius: var(--r-lg); }
-  html .team-profile__body { gap: 16px; padding: 20px 24px; }
-  html .team-profile__top { gap: 20px; }
-  html .team-profile__photo { flex-basis: 112px; }
-  html .team-profile__name { font-size: 1.8rem; }
-  html .team-profile__bio { padding-top: 14px; }
-  html .team-profile__bio p { font-size: 0.94rem; line-height: 1.6; }
+  html .team-overlay-wrap { padding: 12px; }
+  html .team-profile { height: calc(100dvh - 24px); border-radius: var(--r-lg); }
+  html .tp__content { gap: 14px; padding: 26px 28px 22px 0; }
+  html .tp__name { font-size: clamp(1.8rem, calc(150cqw / var(--len)), 3.4rem); }
+  html .tp__bio p { font-size: 1.05rem; }
+  html .tp__mark { font-size: 3.8rem; }
+  html .tp__sticker { bottom: 18px; font-size: 0.86rem; }
 
   /* ---- Placements: the five figures in one row ---- */
   html .placement-hero-header { margin-bottom: 20px; }
