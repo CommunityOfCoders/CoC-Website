@@ -337,57 +337,43 @@
   color: var(--fg);
 }
 
-/* links: mono labels with an underline that draws in */
-.tp__links { display: flex; flex-wrap: wrap; gap: 26px; }
-.tp__links a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-bottom: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg);
-}
-.tp__links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-  scale: 0.25 1;
-  transform-origin: left center;
-  transition: scale 0.45s var(--ease);
-}
-.tp__links a svg { width: 15px; height: 15px; color: var(--accent); transition: translate 0.35s var(--ease); }
-.tp__links a:hover::after { scale: 1 1; }
-.tp__links a:hover svg { translate: 3px -3px; }
-.tp__links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* links: the site's pixel-dissolve buttons, with brand marks */
+.tp__links { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* the role sticker, straddling the photo's right edge near the bottom */
+/* the role: a die-cut pill sticker with a pin, on the photo's corner */
 .tp__sticker {
   position: absolute;
   z-index: 4;
-  right: calc(100% - var(--pw) + 22px);
-  bottom: 30px;
-  max-width: 13em;
-  padding: 9px 15px 8px;
-  border: 3px solid var(--fg);
-  border-radius: 12px;
+  left: 22px;
+  bottom: 24px;
+  max-width: calc(var(--pw) - 44px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 9px 16px 8px 11px;
+  border: 2.5px solid var(--fg);
+  border-radius: var(--r-pill);
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-sticker);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   line-height: 1.05;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  text-align: center;
-  box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.25), 0 18px 36px rgba(0, 0, 0, 0.55);
-  transform-origin: 30% 50%;
+  white-space: nowrap;
+  cursor: default;
+  box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.25), 0 16px 34px rgba(0, 0, 0, 0.55);
+  transform-origin: 18% 50%;
+}
+/* the pin: a little ink dot with a pressed rim */
+.tp__sticker::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  box-shadow: 0 0 0 2px rgba(245, 247, 245, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* phones and narrow screens: photo on top, the name breaking up over
@@ -400,15 +386,16 @@
   .tp__content { overflow: visible; gap: 20px; padding: 0 22px 30px; }
   .tp__name { order: 1; margin-left: 0; margin-top: -0.9em; font-size: clamp(2rem, calc(150cqw / var(--len)), 4rem); }
   .tp__kicker { order: 2; font-size: 0.66rem; letter-spacing: 0.16em; }
-  .tp__bio { order: 3; }
+  .tp__bio { order: 3; margin-top: 22px; }
   .tp__links { order: 4; }
-  .tp__sticker { right: auto; left: 16px; top: 18px; bottom: auto; max-width: calc(100% - 96px); font-size: 0.86rem; }
+  .tp__sticker { left: 16px; top: 18px; bottom: auto; max-width: calc(100% - 96px); font-size: 0.82rem; white-space: normal; }
+  .tp__links .cta { flex: 1 1 140px; min-width: 0; }
   .tp__mark { font-size: 4.4rem; }
   .tp__bio p { font-size: 1.18rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tp__photo img, .tp__links a::after, .tp__links a svg { transition: none; }
+  .tp__photo img { transition: none; }
 }
 
 /* ================================================================

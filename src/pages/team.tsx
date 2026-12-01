@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Github, Linkedin } from '../components/ui/BrandIcons';
 import Reveal from '../components/ui/Reveal';
+import CtaButton from '../components/ui/CtaButton';
 import { TEAM, type TeamMember } from '../data/teamData';
 import './Team.css';
 
@@ -296,14 +297,17 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
             {(member.github || member.linkedin) && (
               <motion.div className="tp__links" {...enter(0.68)}>
                 {member.github && (
-                  <a href={member.github} target="_blank" rel="noreferrer">
-                    GitHub <ArrowUpRight aria-hidden />
-                  </a>
+                  <CtaButton href={member.github} label="GitHub" external primary icon={<Github />} className="cta--sm" />
                 )}
                 {member.linkedin && (
-                  <a href={member.linkedin} target="_blank" rel="noreferrer">
-                    LinkedIn <ArrowUpRight aria-hidden />
-                  </a>
+                  <CtaButton
+                    href={member.linkedin}
+                    label="LinkedIn"
+                    external
+                    primary={!member.github}
+                    icon={<Linkedin />}
+                    className="cta--sm"
+                  />
                 )}
               </motion.div>
             )}
@@ -313,7 +317,8 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
           <motion.span
             className="tp__sticker"
             initial={reduce ? false : { opacity: 0, scale: 2.4, rotate: -30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: -5 }}
+            whileHover={reduce ? undefined : { rotate: 3, scale: 1.06 }}
             transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 15, delay: 0.42 }}
           >
             {member.role}
