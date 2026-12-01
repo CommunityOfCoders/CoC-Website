@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Quote, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { Github, Linkedin } from '../components/ui/BrandIcons';
 import Reveal from '../components/ui/Reveal';
 import { TEAM, type TeamMember } from '../data/teamData';
@@ -164,6 +164,31 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
   useScrollLock();
   useOutsideClick(ref, onClose);
 
+  const [first, ...restName] = member.name.split(' ');
+  const last = restName.join(' ');
+  const longest = Math.max(first.length, last.length);
+  // each letter rises out of its own clip, first name then surname
+  const letters = (word: string, offset: number) =>
+    Array.from(word).map((ch, i) => (
+      <span key={i} className="tp__ch">
+        <motion.span
+          initial={reduce ? false : { y: '110%' }}
+          animate={{ y: '0%' }}
+          transition={{ duration: 0.75, ease: EASE, delay: 0.22 + (offset + i) * 0.035 }}
+        >
+          {ch === ' ' ? ' ' : ch}
+        </motion.span>
+      </span>
+    ));
+  const enter = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, ease: EASE, delay },
+        };
+
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     ref.current?.querySelector<HTMLElement>('.team-profile__close')?.focus();
@@ -232,37 +257,67 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
           <X />
         </button>
 
-        <div className="team-profile__body">
-          <div className="team-profile__top">
-            <motion.div
-              layoutId={reduce ? undefined : `team-photo-${member.id}`}
-              className="team-profile__photo"
+        <div className="tp">
+          {/* the photo runs the full height, edge to edge */}
+          <motion.div
+            layoutId={reduce ? undefined : `team-photo-${member.id}`}
+            className="tp__photo"
+          >
+            <img src={member.photo} alt={member.name} decoding="async" />
+          </motion.div>
+
+          <div className="tp__content">
+            <motion.span className="tp__kicker" {...enter(0.18)}>
+              Community of Coders <i aria-hidden>·</i> 2026-27
+            </motion.span>
+
+            {/* first name outlined, surname solid green; letters rise one by one */}
+            <h2
+              id="team-profile-name"
+              className="tp__name"
+              aria-label={member.name}
+              style={{ '--len': longest } as React.CSSProperties}
             >
-              <img src={member.photo} alt={member.name} loading="lazy" decoding="async" />
-            </motion.div>
+              <span className="tp__line tp__line--out" aria-hidden="true">
+                {letters(first, 0)}
+              </span>
+              {last && (
+                <span className="tp__line tp__line--fill" aria-hidden="true">
+                  {letters(last, first.length)}
+                </span>
+              )}
+            </h2>
 
-            <div className="team-profile__id">
-              <motion.span
-                layoutId={reduce ? undefined : `team-role-${member.id}`}
-                className="team-profile__role"
-              >
-                {member.role}
-              </motion.span>
-              <motion.h2
-                layoutId={reduce ? undefined : `team-name-${member.id}`}
-                id="team-profile-name"
-                className="team-profile__name"
-              >
-                {member.name}
-              </motion.h2>
-              <Socials member={member} large />
-            </div>
+            <motion.blockquote className="tp__bio" {...enter(0.55)}>
+              <span className="tp__mark" aria-hidden="true">&ldquo;</span>
+              <p>{member.bio}</p>
+            </motion.blockquote>
+
+            {(member.github || member.linkedin) && (
+              <motion.div className="tp__links" {...enter(0.68)}>
+                {member.github && (
+                  <a href={member.github} target="_blank" rel="noreferrer">
+                    GitHub <ArrowUpRight aria-hidden />
+                  </a>
+                )}
+                {member.linkedin && (
+                  <a href={member.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn <ArrowUpRight aria-hidden />
+                  </a>
+                )}
+              </motion.div>
+            )}
           </div>
 
-          <div className="team-profile__bio">
-            <Quote aria-hidden />
-            <p>{member.bio}</p>
-          </div>
+          {/* the role: a die-cut sticker slapped across the seam */}
+          <motion.span
+            className="tp__sticker"
+            initial={reduce ? false : { opacity: 0, scale: 2.4, rotate: -30 }}
+            animate={{ opacity: 1, scale: 1, rotate: -6 }}
+            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 15, delay: 0.42 }}
+          >
+            {member.role}
+          </motion.span>
         </div>
       </motion.div>
     </div>,
