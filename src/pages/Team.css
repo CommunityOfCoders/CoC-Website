@@ -199,8 +199,10 @@
   position: relative;
   z-index: 1;
   width: min(1000px, 100%);
-  height: min(600px, 88dvh);
-  overflow: hidden;
+  max-height: 92dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line-2);
   border-radius: var(--r-xl);
   background: var(--ink-1);
@@ -240,18 +242,19 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--pw) 1fr;
-  height: 100%;
+  min-height: min(580px, 86dvh);
 }
 
 /* photo: full height, no inner frame; its right edge melts into the ink
    so the name can break over it */
 .tp__photo {
   position: relative;
-  height: 100%;
   overflow: hidden;
   background: var(--ink-2);
 }
 .tp__photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -283,8 +286,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 26px;
-  padding: 64px clamp(28px, 5vw, 64px) 52px 0;
+  gap: 22px;
+  padding: 60px clamp(28px, 5vw, 60px) 44px 0;
   /* visible, so the name can break out over the photo */
   overflow: visible;
   container-type: inline-size;
@@ -308,7 +311,7 @@
   margin-left: calc(-1 * clamp(36px, 6vw, 84px));
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.2rem, calc(150cqw / var(--len)), 5.4rem);
+  font-size: clamp(2.2rem, calc(150cqw / var(--len)), 4.8rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
 }
@@ -323,7 +326,7 @@
   position: relative;
   margin: 0;
   padding-left: 0.1em;
-  max-width: 40ch;
+  max-width: 46ch;
 }
 .tp__mark {
   position: absolute;
@@ -331,18 +334,18 @@
   top: -0.42em;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 5.4rem;
+  font-size: 4.4rem;
   line-height: 1;
   color: var(--accent);
   pointer-events: none;
 }
 .tp__bio p {
   position: relative;
-  padding-top: 0.7em;
+  padding-top: 0.75em;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
-  line-height: 1.32;
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.38;
   color: var(--fg);
 }
 
@@ -418,7 +421,7 @@
    its bottom edge, sticker on the photo's corner */
 @media (max-width: 760px) {
   .team-profile { height: auto; max-height: 92dvh; overflow-y: auto; border-radius: var(--r-lg); }
-  .tp { display: block; height: auto; }
+  .tp { display: block; min-height: 0; }
   .tp__photo { height: min(52vh, 440px); }
   .tp__photo::after { background: linear-gradient(180deg, rgba(14, 16, 15, 0) 50%, rgba(14, 16, 15, 0.85) 88%, var(--ink-1) 100%); }
   .tp__content { overflow: visible; gap: 20px; padding: 0 22px 30px; }

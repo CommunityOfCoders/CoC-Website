@@ -123,7 +123,8 @@
   html .team-card__role { font-size: 0.56rem; letter-spacing: 0.08em; }
   html .team-card__tagline { font-size: 0.74rem; }
   html .team-overlay-wrap { padding: 12px; }
-  html .team-profile { height: calc(100dvh - 24px); border-radius: var(--r-lg); }
+  html .team-profile { max-height: calc(100dvh - 24px); border-radius: var(--r-lg); }
+  html .tp { min-height: calc(100dvh - 24px); }
   html .tp__content { gap: 14px; padding: 26px 28px 22px 0; }
   html .tp__name { font-size: clamp(1.8rem, calc(150cqw / var(--len)), 3.4rem); }
   html .tp__bio p { font-size: 1.05rem; }
