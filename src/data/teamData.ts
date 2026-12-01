@@ -185,6 +185,7 @@ export const COUNCIL: TeamMember[] = [
     bio: "Tech Head at AIDSET, driving the technical work behind its workshops, projects, and initiatives.",
     photo: MuditImg,
     github: "https://github.com/Froglodyte",
+    linkedin: "https://www.linkedin.com/in/mudit-bengani-0b0610322/",
   },
   {
     id: "ojas-alai",
