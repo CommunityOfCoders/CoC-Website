@@ -207,6 +207,9 @@
   border-radius: var(--r-xl);
   background: var(--ink-1);
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+  /* its own GPU layer, so the open/close morph only moves pixels */
+  will-change: transform;
+  contain: layout paint;
 }
 
 .team-profile__close {
@@ -251,6 +254,7 @@
   position: relative;
   overflow: hidden;
   background: var(--ink-2);
+  will-change: transform;
 }
 .tp__photo img {
   position: absolute;

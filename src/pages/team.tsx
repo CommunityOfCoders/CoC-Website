@@ -37,8 +37,35 @@ const useOutsideClick = (
    open and restores the exact scroll position on close.       */
 /* ---------------------------------------------------------- */
 
-const useScrollLock = () => {
+const SCROLL_KEYS = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown']);
+
+const useScrollLock = (panel: React.RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
+    // mouse/trackpad: leave the page exactly as it is (no re-layout, scrollbar
+    // stays) and just swallow scroll input that isn't meant for the profile.
+    // That keeps the opening animation smooth.
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const canScrollPanel = (target: EventTarget | null) => {
+        const el = panel.current;
+        return !!el && el.contains(target as Node) && el.scrollHeight > el.clientHeight + 1;
+      };
+      const onWheel = (e: WheelEvent) => {
+        if (!canScrollPanel(e.target)) e.preventDefault();
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (!SCROLL_KEYS.has(e.key)) return;
+        const t = e.target as HTMLElement | null;
+        if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
+        if (!canScrollPanel(e.target)) e.preventDefault();
+      };
+      window.addEventListener('wheel', onWheel, { passive: false });
+      window.addEventListener('keydown', onKey);
+      return () => {
+        window.removeEventListener('wheel', onWheel);
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+    // touch: pin the body (the only lock iOS respects) and restore the spot
     const scrollY = window.scrollY;
     document.body.style.position = 'fixed';
     document.body.style.top = `-${scrollY}px`;
@@ -49,7 +76,7 @@ const useScrollLock = () => {
       document.body.style.width = '';
       window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
     };
-  }, []);
+  }, [panel]);
 };
 
 /* social links - shared by card and expanded view.
@@ -172,7 +199,7 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
-  useScrollLock();
+  useScrollLock(ref);
   useOutsideClick(ref, onClose);
 
   const [first, ...restName] = member.name.split(' ');
@@ -336,6 +363,12 @@ const MemberProfile: React.FC<{ member: TeamMember; onClose: () => void }> = ({
 const Team: React.FC = () => {
   const [selected, setSelected] = useState<TeamMember | null>(null);
   const close = useCallback(() => setSelected(null), []);
+
+  // get the bio font ready before anyone opens a profile, so the first
+  // opening never swaps fonts (and reflows) mid-animation
+  useEffect(() => {
+    document.fonts?.load("italic 400 1em 'Fraunces'").catch(() => {});
+  }, []);
 
   return (
     <section className="section team-page">
