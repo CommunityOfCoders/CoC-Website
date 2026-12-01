@@ -91,6 +91,7 @@ const Socials: React.FC<{ member: TeamMember; large?: boolean }> = ({ member, la
           target="_blank"
           rel="noreferrer"
           aria-label={`${member.name} on GitHub`}
+          className="team-socials__gh"
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >
@@ -103,6 +104,7 @@ const Socials: React.FC<{ member: TeamMember; large?: boolean }> = ({ member, la
           target="_blank"
           rel="noreferrer"
           aria-label={`${member.name} on LinkedIn`}
+          className="team-socials__in"
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >

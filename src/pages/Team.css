@@ -161,10 +161,47 @@
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
     background 0.25s var(--ease);
 }
-.team-socials a:hover {
-  color: var(--accent);
-  border-color: rgba(29, 185, 84, 0.45);
-  background: var(--accent-soft);
+/* hover: the button becomes the real app logo. The glyph swells to fill
+   the button in its brand colour, the button takes the logo's shape, and
+   the white layer underneath shows through the glyph's cut-outs (the
+   octocat, the "in") - so it reads as the actual GitHub / LinkedIn mark. */
+.team-socials a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease),
+    border-radius 0.4s var(--ease), rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.team-socials a::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.team-socials a svg { transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s var(--ease); }
+.team-socials__gh { --brand: #181717; --brand-r: 50%; }
+.team-socials__in { --brand: #0A66C2; --brand-r: 7px; }
+@media (hover: hover) {
+  .team-socials a:hover {
+    color: var(--brand);
+    border-color: transparent;
+    border-radius: var(--brand-r);
+    background: var(--brand);
+    rotate: -8deg;
+    scale: 1.14;
+  }
+  .team-socials a:hover::before { opacity: 1; }
+  .team-socials a:hover svg { scale: 2.25; }
+  /* the GitHub mark is black: a light ring keeps it off the dark card */
+  .team-socials__gh:hover { box-shadow: 0 0 0 1.5px rgba(245, 247, 245, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-socials a, .team-socials a svg { transition-duration: 0.01s; }
 }
 .team-socials a:focus-visible {
   outline: 2px solid var(--accent);
