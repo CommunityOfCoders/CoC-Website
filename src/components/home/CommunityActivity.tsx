@@ -3,13 +3,6 @@ import Reveal from '../ui/Reveal';
 
 const ACTIVITY: { id: string; date: string; title: string; note: string; upcoming?: boolean }[] = [
   {
-    id: 'cp-club-intercollege-2027',
-    date: 'Jan 2027',
-    title: 'CP Club Intercollege Contest',
-    note: 'Problem-solving contest jointly organized with IEEE VJTI, with a prize pool.',
-    upcoming: true,
-  },
-  {
     id: 'cp-club-selections-2026',
     date: 'Nov 2026',
     title: 'CP Club Selections 2026',
