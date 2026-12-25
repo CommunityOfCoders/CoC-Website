@@ -236,7 +236,7 @@ export const TY_CORE: TeamMember[] = [
     id: "dakshayani-borade",
     name: "Dakshayani Borade",
     role: "TY CORE",
-    tagline: "Part of the action, beyond the code.",
+    tagline: "Helping build the CoC like never before.",
     bio: "Third Year Core member at Community of Coders. Also Secretary of the Google Developer Student Club, TEDx VJTI and Digital VJTI.",
     photo: DakshayaniImg,
     github: "https://github.com/Cheriex777",
