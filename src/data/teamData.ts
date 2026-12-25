@@ -31,6 +31,7 @@ import MohammedImg from "../assets/mohammed.jpg";
 import MuditImg from "../assets/mudit.jpg";
 import UtsavImg from "../assets/utsav.jpg";
 import DakshayaniImg from "../assets/dakshayani.jpg";
+import NeelayImg from "../assets/neelay.jpg";
 
 export interface TeamMember {
   id: string;
@@ -240,6 +241,16 @@ export const TY_CORE: TeamMember[] = [
     photo: DakshayaniImg,
     github: "https://github.com/Cheriex777",
     linkedin: "https://www.linkedin.com/in/dakshayani-borade-176702313/",
+  },
+  {
+    id: "neelay-joshi",
+    name: "Neelay Joshi",
+    role: "TY CORE",
+    tagline: "Code with Purpose. Create with Impact.",
+    bio: "Third Year Core member at Community of Coders. Also Secretary of the Google Developer Student Club, TEDx VJTI and Digital VJTI.",
+    photo: NeelayImg,
+    github: "https://github.com/crazy-coder-neel",
+    linkedin: "https://www.linkedin.com/in/joshi-neelay7",
   },
   {
     id: "aayush-pandey",
