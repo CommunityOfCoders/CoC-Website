@@ -30,6 +30,7 @@ import SarangImg from "../assets/sarang.jpg";
 import MohammedImg from "../assets/mohammed.jpg";
 import MuditImg from "../assets/mudit.jpg";
 import UtsavImg from "../assets/utsav.jpg";
+import DakshayaniImg from "../assets/dakshayani.jpg";
 
 export interface TeamMember {
   id: string;
@@ -230,6 +231,16 @@ export const COUNCIL: TeamMember[] = [
 ];
 
 export const TY_CORE: TeamMember[] = [
+  {
+    id: "dakshayani-borade",
+    name: "Dakshayani Borade",
+    role: "TY CORE",
+    tagline: "Part of the action, beyond the code.",
+    bio: "Third Year Core member at Community of Coders. Also Secretary of the Google Developer Student Club, TEDx VJTI and Digital VJTI.",
+    photo: DakshayaniImg,
+    github: "https://github.com/Cheriex777",
+    linkedin: "https://www.linkedin.com/in/dakshayani-borade-176702313/",
+  },
   {
     id: "aayush-pandey",
     name: "Aayush Pandey",
